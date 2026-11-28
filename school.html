@@ -69,6 +69,41 @@
 @media(max-width:800px){.ippeios-partner-ad{margin:18px 14px 54px;padding:30px 24px}.ippeios-partner-ad .ipp-ad-grid{grid-template-columns:1fr;gap:24px}.ippeios-partner-ad .ipp-ad-contact{max-width:480px;width:100%;margin:auto}}
 @media(max-width:520px){.ippeios-partner-ad h2{font-size:29px}.ippeios-partner-ad .ipp-ad-message>p{font-size:16px}.ippeios-partner-ad{padding:27px 19px}}
 
+
+/* Approved lemon-yellow contact card; scoped strictly to the location panel. */
+#ippeios-location-section .loc-contact{
+ position:relative; isolation:isolate; overflow:hidden;
+ background:linear-gradient(135deg,#fff8c8 0%,#fffdef 56%,#fff8d9 100%);
+ border:1.5px solid #f4db76; border-radius:27px;
+ padding:32px 32px 42px;
+ box-shadow:0 12px 30px rgba(156,139,56,.095);
+}
+#ippeios-location-section .loc-chip{
+ background:linear-gradient(105deg,#fff39a,#fff4a8);
+ color:#3e6e3c;
+}
+#ippeios-location-section .loc-contact h3{color:#145766}
+#ippeios-location-section .loc-contact>p{color:#476b72}
+#ippeios-location-section .loc-details{border-top:1px solid #efdda6;padding-top:12px;position:relative;z-index:1}
+#ippeios-location-section .loc-details>.loc-detail-row{
+ display:flex;align-items:flex-start;gap:12px;margin:17px 0;
+}
+#ippeios-location-section .loc-detail-row>div{display:grid;gap:4px;min-width:0}
+#ippeios-location-section .loc-detail-icon{flex:0 0 24px;font-size:23px;line-height:1.15;text-align:center}
+#ippeios-location-section .loc-icon-address{color:#9154d8}
+#ippeios-location-section .loc-icon-phone{color:#f35c9b}
+#ippeios-location-section .loc-icon-email{color:#23a7df}
+#ippeios-location-section .loc-details b{color:#315f64}
+#ippeios-location-section .loc-details span:not(.loc-detail-icon),
+#ippeios-location-section .loc-details a{color:#2c5360}
+#ippeios-location-section .loc-olive-decor{
+ position:absolute;right:9px;bottom:5px;width:185px;height:auto;
+ opacity:.88;pointer-events:none;z-index:0
+}
+@media (max-width:560px){
+ #ippeios-location-section .loc-contact{padding:26px 23px 42px}
+ #ippeios-location-section .loc-olive-decor{width:125px;opacity:.65}
+}
 </style></head><body>
 <header class="top"><nav class="nav-wrap"><a class="brand" href="index.html"><img alt="Λογότυπο σχολείου" src="school-logo.png"/><span><strong><span data-i18n="school.text.001">Δημοτικό Σχολείο Ιππείου</span></strong><small><span data-i18n="school.text.002">Ευρωπαϊκά προγράμματα</span></small></span></a><div class="nav-list"><a class="nav-link" href="index.html"><span data-i18n="school.text.003">Αρχική</span></a><a class="nav-link active" href="school.html"><span data-i18n="school.text.004">Το σχολείο</span></a><a class="nav-link" href="news.html"><span data-i18n="school.text.005">Νέα</span></a><a class="nav-link" href="erasmus.html">Erasmus+</a><a class="nav-link" href="etwinning.html">eTwinning</a><a class="nav-link" href="mobilities.html"><span data-i18n="school.text.006">Κινητικότητες</span></a><a class="nav-link" href="gallery.html"><span data-i18n="school.text.007">Φωτογραφίες</span></a><a class="nav-link" href="results.html"><span data-i18n="school.text.008">Αποτελέσματα</span></a><a class="nav-link" href="history.html"><span data-i18n="school.text.009">Έργα &amp; διακρίσεις</span></a><a class="nav-link" href="contact.html"><span data-i18n="school.text.010">Επικοινωνία</span></a><span aria-label="Language" class="lang-switch" role="group"><button aria-pressed="true" class="lang-toggle" data-lang="el" type="button">Ελληνικά</button><button aria-pressed="false" class="lang-toggle" data-lang="en" type="button">English</button></span></div></nav></header>
 <main><section class="page-head ippeios-intro"><div class="container"><p class="kicker"><span data-i18n="school.text.012">Γνωρίστε μας</span></p><h1><span data-i18n="school.text.013">Το σχολείο μας</span></h1><div class="ippeios-intro-copy"><p><span data-i18n="school.text.014">Το σχολείο μας είναι ένας χώρος όπου η μάθηση συναντά τη δημιουργία, τη συνεργασία και τη χαρά της συμμετοχής.</span></p><p><span data-i18n="school.intro.second">Με σεβασμό στον τόπο μας και ανοιχτό βλέμμα στην Ευρώπη, δίνουμε στα παιδιά ευκαιρίες να ανακαλύπτουν, να εκφράζονται και να προχωρούν μαζί.</span></p></div></div></section>
@@ -109,7 +144,23 @@
 <div class="loc-chip" data-ipp-extra-i18n="loc.chip">📍 Η δική μας γωνιά στο Αιγαίο</div>
 <h3 data-ipp-extra-i18n="loc.find">Θα μας βρείτε στο Ίππειος</h3>
 <p data-ipp-extra-i18n="loc.para">Ένα χωριό της Λέσβου, όπου η φύση και η σχολική ζωή συναντιούνται καθημερινά.</p>
-<div class="loc-details"><div><b data-ipp-extra-i18n="loc.address_label">Διεύθυνση</b><span data-ipp-extra-i18n="loc.address">Ίππειος Λέσβου, Τ.Κ. 81101 · Ελλάδα</span></div><div><b data-ipp-extra-i18n="loc.phone">Τηλέφωνο</b><a href="tel:+302251093474">+30 22510 93474</a></div><div><b data-ipp-extra-i18n="loc.email">Ηλεκτρονικό ταχυδρομείο</b><a href="mailto:mail@dim-ippeiou.les.sch.gr">mail@dim-ippeiou.les.sch.gr</a></div></div>
+<div class="loc-details">
+<div class="loc-detail-row"><span class="loc-detail-icon loc-icon-address" aria-hidden="true">📍</span><div><b data-ipp-extra-i18n="loc.address_label">Διεύθυνση</b><span data-ipp-extra-i18n="loc.address">Ίππειος Λέσβου, Τ.Κ. 81101 · Ελλάδα</span></div></div>
+<div class="loc-detail-row"><span class="loc-detail-icon loc-icon-phone" aria-hidden="true">☎</span><div><b data-ipp-extra-i18n="loc.phone">Τηλέφωνο</b><a href="tel:+302251093474">+30 22510 93474</a></div></div>
+<div class="loc-detail-row"><span class="loc-detail-icon loc-icon-email" aria-hidden="true">✉</span><div><b data-ipp-extra-i18n="loc.email">Ηλεκτρονικό ταχυδρομείο</b><a href="mailto:mail@dim-ippeiou.les.sch.gr">mail@dim-ippeiou.les.sch.gr</a></div></div>
+</div>
+<svg class="loc-olive-decor" viewBox="0 0 250 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <path d="M8 116C62 101 99 108 146 117C194 126 222 115 244 112" stroke="#80cbe7" stroke-width="8" stroke-linecap="round"/>
+ <path d="M23 126C77 117 113 124 149 124C192 123 217 126 246 119" stroke="#d5b9ef" stroke-width="7" stroke-linecap="round"/>
+ <path d="M53 128C104 114 155 124 201 120C221 118 235 116 245 116" stroke="#f5d96c" stroke-width="5" stroke-linecap="round"/>
+ <path d="M161 109C184 86 205 66 221 24" stroke="#7aa45c" stroke-width="3.5" stroke-linecap="round"/>
+ <path d="M182 89C172 82 169 66 176 56C184 65 188 77 182 89Z" fill="#8eb768"/>
+ <path d="M197 72C190 59 195 44 204 37C207 50 205 63 197 72Z" fill="#7da45c"/>
+ <path d="M212 48C209 36 215 24 226 19C228 31 223 42 212 48Z" fill="#a2c478"/>
+ <path d="M185 86C200 76 214 79 219 85C204 92 195 92 185 86Z" fill="#9cc375"/>
+ <path d="M201 66C217 56 230 58 236 64C226 74 214 73 201 66Z" fill="#8cb86b"/>
+ <path d="M216 39C227 32 238 33 243 38C234 47 224 46 216 39Z" fill="#8eb96d"/>
+</svg>
 </div>
 <div class="loc-mapframe">
 <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Ippeios%2C%20Lesvos%2C%20Greece&amp;t=&amp;z=12&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Χάρτης της περιοχής Ιππείου Λέσβου"></iframe>
