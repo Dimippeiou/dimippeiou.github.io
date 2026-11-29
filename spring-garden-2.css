@@ -160,3 +160,62 @@ main > section.container.section:nth-of-type(8) {background:linear-gradient(115d
 .footer .eu-disclaimer,
 .footer .disclaimer,
 .footer [class*="disclaimer"] { color: #244F5C !important; font-weight: 550 !important; line-height: 1.65 !important; }
+
+
+/* Lemon Sky · πιο ευδιάκριτο, μεγαλύτερο υποσέλιδο — 29/11/2026 */
+.footer .footer-grid h3,
+.footer .footer-grid h4,
+.footer .footer-heading {
+  font-size: clamp(22px, 1.65vw, 26px) !important;
+  font-weight: 850 !important;
+  line-height: 1.28 !important;
+  letter-spacing: 0 !important;
+  color: #123F55 !important;
+}
+.footer .footer-grid a,
+.footer .footer-grid p,
+.footer .footer-grid li,
+.footer .footer-grid span {
+  font-size: clamp(17px, 1.22vw, 19px) !important;
+  font-weight: 750 !important;
+  line-height: 1.60 !important;
+  color: #18495A !important;
+}
+.footer .copyright {
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  color: #153E53 !important;
+  line-height: 1.6 !important;
+}
+.footer .site-credit {
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  text-align:left !important;
+  margin: 18px 0 10px !important;
+  padding:0 !important;
+  background:transparent !important;
+  filter:none !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  line-height: 1.6 !important;
+  color: #513B83 !important;
+}
+.footer .site-credit span {
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  color: inherit !important;
+}
+.footer .eu-disclaimer {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #224C60 !important;
+  line-height: 1.65 !important;
+}
+@media (max-width: 760px) {
+  .footer .footer-grid h3,.footer .footer-grid h4 {font-size: 22px !important;}
+  .footer .footer-grid a,.footer .footer-grid p,.footer .footer-grid li,
+  .footer .footer-grid span {font-size: 17px !important;}
+  .footer .site-credit {font-size: 16px !important;}
+  .footer .eu-disclaimer {font-size: 15px !important;}
+}
