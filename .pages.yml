@@ -1,0 +1,44 @@
+media:
+  input: media/european-news
+  output: /media/european-news
+
+content:
+  - name: european-news
+    label: Ευρωπαϊκά Νέα
+    type: collection
+    path: content/european-news
+    format: json
+    filename: "{year}-{month}-{day}-{primary}.json"
+    fields:
+      - name: title
+        label: Τίτλος στα ελληνικά
+        type: string
+        required: true
+      - name: title_en
+        label: Τίτλος στα αγγλικά
+        type: string
+      - name: date
+        label: Ημερομηνία δράσης
+        type: date
+        default: ""
+      - name: project
+        label: Ευρωπαϊκό πρόγραμμα
+        type: select
+        options:
+          values:
+            - Erasmus+ KA122
+            - Erasmus+ KA121
+            - eTwinning STSAS
+            - eTwinning Next-Gen
+      - name: description
+        label: Περιγραφή στα ελληνικά
+        type: text
+      - name: description_en
+        label: Περιγραφή στα αγγλικά
+        type: text
+      - name: image
+        label: Φωτογραφία
+        type: image
+      - name: link
+        label: Σύνδεσμος προς πλήρες άρθρο
+        type: string
