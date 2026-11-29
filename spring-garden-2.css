@@ -85,3 +85,55 @@ main > section.container.section:nth-of-type(8) {background:linear-gradient(115d
 /* Μόνο το ροζ πλαίσιο «4 ευρωπαϊκά έργα» */
 .statrow .stat.red { background: #F9D6E4 !important; color: #614A5A !important; }
 
+
+
+/* Lemon Sky · τελική βελτίωση ΜΟΝΟ στο υποσέλιδο */
+.footer {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 42% 52% at 8% 15%, rgba(255,235,130,.65), transparent 80%),
+    radial-gradient(ellipse 40% 60% at 53% 24%, rgba(151,224,242,.50), transparent 85%),
+    radial-gradient(ellipse 48% 65% at 94% 80%, rgba(229,192,246,.62), transparent 85%),
+    linear-gradient(118deg, #F8F9D7 0%, #DDF5F8 43%, #E6F0FC 70%, #F8E3F3 100%) !important;
+  border-top: 4px solid #67C9EB !important;
+  border-image: none !important;
+  padding-top: 42px !important;
+  padding-bottom: 36px !important;
+  color: #174D60 !important;
+}
+.footer::before {
+  content:""; position:absolute; inset:auto -2% -2px -2%; height:53%; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(ellipse 68% 87% at 12% 110%, rgba(179,234,157,.32), transparent 83%),
+    radial-gradient(ellipse 65% 70% at 94% 100%, rgba(250,177,212,.23), transparent 80%);
+  border-top: 1px solid rgba(255,255,255,.30);
+  border-radius: 48% 56% 0 0 / 25% 35% 0 0;
+}
+.footer::after {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22230%22%20height%3D%22275%22%20viewBox%3D%220%200%20230%20275%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-5%2060%20Q55%20100%20113%20179%22%20stroke%3D%22%2372AD61%22%20stroke-width%3D%224%22%20opacity%3D%22.55%22%2F%3E%3Cg%20fill%3D%22%2394D46F%22%20opacity%3D%22.62%22%20stroke%3D%22none%22%3E%3Cellipse%20cx%3D%2225%22%20cy%3D%2250%22%20rx%3D%2225%22%20ry%3D%2210%22%20transform%3D%22rotate%2840%2025%2050%29%22%2F%3E%3Cellipse%20cx%3D%2257%22%20cy%3D%2270%22%20rx%3D%2223%22%20ry%3D%2210%22%20transform%3D%22rotate%28-35%2057%2070%29%22%2F%3E%3Cellipse%20cx%3D%2267%22%20cy%3D%22105%22%20rx%3D%2226%22%20ry%3D%2211%22%20transform%3D%22rotate%2842%2067%20105%29%22%2F%3E%3Cellipse%20cx%3D%22111%22%20cy%3D%22137%22%20rx%3D%2224%22%20ry%3D%2210%22%20transform%3D%22rotate%28-35%20111%20137%29%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%2370A9D7%22%20stroke-width%3D%223%22%20opacity%3D%22.50%22%3E%3Cpath%20d%3D%22M15%20224%20Q65%20200%20111%20238%20Q161%20200%20210%20222%20L210%20264%20Q160%20242%20111%20268%20Q63%20243%2015%20265Z%22%2F%3E%3Cpath%20d%3D%22M111%20238V268%22%2F%3E%3Cpath%20d%3D%22M25%20234Q60%20216%20100%20246%20M122%20246Q165%20216%20200%20233%22%20stroke-width%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22290%22%20height%3D%22315%22%20viewBox%3D%220%200%20290%20315%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M38%2040%20L188%2014%20L136%2095%20L117%2063%20Z%20M117%2063%20L188%2014%22%20stroke%3D%22%236CB0CF%22%20stroke-width%3D%223%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M28%20103Q70%2083%2063%20129T110%20162%22%20stroke%3D%22%2369B4D3%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%226%209%22%20opacity%3D%22.5%22%2F%3E%3Cg%20transform%3D%22translate%28164%20225%29%22%3E%3Cpath%20d%3D%22M0%2052Q20-9%2068-43%22%20stroke%3D%22%236FAD60%22%20stroke-width%3D%224%22%20opacity%3D%22.65%22%2F%3E%3Cg%20fill%3D%22%238ECF73%22%20opacity%3D%22.65%22%3E%3Cellipse%20cx%3D%2219%22%20cy%3D%2232%22%20rx%3D%2217%22%20ry%3D%227%22%20transform%3D%22rotate%2835%2019%2032%29%22%2F%3E%3Cellipse%20cx%3D%2234%22%20cy%3D%229%22%20rx%3D%2217%22%20ry%3D%227%22%20transform%3D%22rotate%28-36%2034%209%29%22%2F%3E%3Cellipse%20cx%3D%2253%22%20cy%3D%22-15%22%20rx%3D%2217%22%20ry%3D%227%22%20transform%3D%22rotate%2835%2053%20-15%29%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28-14%2C-9%29%22%3E%3Cg%20fill%3D%22%23FFFDF9%22%20stroke%3D%22%23E7A8CA%22%20stroke-width%3D%221.7%22%3E%3Cellipse%20cy%3D%22-17%22%20rx%3D%2211%22%20ry%3D%2221%22%2F%3E%3Cellipse%20cy%3D%22-17%22%20rx%3D%2211%22%20ry%3D%2221%22%20transform%3D%22rotate%2872%29%22%2F%3E%3Cellipse%20cy%3D%22-17%22%20rx%3D%2211%22%20ry%3D%2221%22%20transform%3D%22rotate%28144%29%22%2F%3E%3Cellipse%20cy%3D%22-17%22%20rx%3D%2211%22%20ry%3D%2221%22%20transform%3D%22rotate%28216%29%22%2F%3E%3Cellipse%20cy%3D%22-17%22%20rx%3D%2211%22%20ry%3D%2221%22%20transform%3D%22rotate%28288%29%22%2F%3E%3C%2Fg%3E%3Ccircle%20r%3D%228%22%20fill%3D%22%23F3D66C%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2880%2C-66%29%20scale%28.75%29%22%3E%3Cg%20fill%3D%22%23FFFDF9%22%20stroke%3D%22%23E7A8CA%22%20stroke-width%3D%221.7%22%3E%3Cellipse%20cy%3D%22-17%22%20rx%3D%2211%22%20ry%3D%2221%22%2F%3E%3Cellipse%20cy%3D%22-17%22%20rx%3D%2211%22%20ry%3D%2221%22%20transform%3D%22rotate%2872%29%22%2F%3E%3Cellipse%20cy%3D%22-17%22%20rx%3D%2211%22%20ry%3D%2221%22%20transform%3D%22rotate%28144%29%22%2F%3E%3Cellipse%20cy%3D%22-17%22%20rx%3D%2211%22%20ry%3D%2221%22%20transform%3D%22rotate%28216%29%22%2F%3E%3Cellipse%20cy%3D%22-17%22%20rx%3D%2211%22%20ry%3D%2221%22%20transform%3D%22rotate%28288%29%22%2F%3E%3C%2Fg%3E%3Ccircle%20r%3D%228%22%20fill%3D%22%23F3D66C%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-repeat:no-repeat,no-repeat;
+  background-position:left 8px top 22px, right 10px bottom 7px;
+  background-size:190px auto,245px auto;
+  opacity:.88;
+}
+.footer > .container {position:relative;z-index:1;}
+.footer .footer-grid {gap:32px 38px;}
+.footer h3,.footer h4 {color:#155369 !important; font-weight:800 !important;}
+.footer a,.footer p,.footer .copyright {color:#285A69 !important;}
+.footer a {text-decoration:none !important;}
+.footer a:hover,.footer a:focus-visible {color:#174D87 !important;text-decoration:underline !important;}
+.footer .copyright {border-top:1px solid #A1A7DA !important;}
+.footer .creator-credit,.footer [class*="creator"],.footer [class*="credit"] {color:#66509D !important;}
+.footer .disclaimer,.footer [class*="disclaimer"] {color:#315C67 !important;}
+@media (max-width:780px) {
+  .footer {padding:30px 0!important;}
+  .footer::after {opacity:.40;background-size:105px auto,115px auto;}
+  .footer .footer-grid {gap:20px;}
+}
+
+/* Η υπάρχουσα πίστωση έχει ανοιχτό inline χρώμα· ενισχύουμε αναγνωσιμότητα χωρίς αλλαγή HTML. */
+.footer .site-credit { filter: brightness(.52) saturate(1.35); }
+.footer .eu-disclaimer { color:#315C67 !important; }
