@@ -137,3 +137,26 @@ main > section.container.section:nth-of-type(8) {background:linear-gradient(115d
 /* Η υπάρχουσα πίστωση έχει ανοιχτό inline χρώμα· ενισχύουμε αναγνωσιμότητα χωρίς αλλαγή HTML. */
 .footer .site-credit { filter: brightness(.52) saturate(1.35); }
 .footer .eu-disclaimer { color:#315C67 !important; }
+
+
+/* Lemon Sky · βελτίωση αναγνωσιμότητας αποκλειστικά στο υποσέλιδο */
+.footer { color: #174D60 !important; }
+.footer h3,
+.footer h4,
+.footer .footer-heading { color: #12485A !important; font-weight: 800 !important; letter-spacing: .005em; }
+.footer .footer-grid a,
+.footer .footer-grid a:link,
+.footer .footer-grid a:visited { color: #174D60 !important; font-weight: 650 !important; }
+.footer .footer-grid a:hover,
+.footer .footer-grid a:focus-visible { color: #124D82 !important; text-decoration: underline !important; }
+.footer .footer-grid p,
+.footer .footer-grid li,
+.footer .footer-grid span { color: #215768 !important; font-weight: 550 !important; }
+.footer .copyright { color: #174D60 !important; font-weight: 650 !important; }
+.footer .site-credit,
+.footer .creator-credit,
+.footer [class*="creator"],
+.footer [class*="credit"] { color: #5D3F8C !important; font-weight: 700 !important; filter: none !important; }
+.footer .eu-disclaimer,
+.footer .disclaimer,
+.footer [class*="disclaimer"] { color: #244F5C !important; font-weight: 550 !important; line-height: 1.65 !important; }
