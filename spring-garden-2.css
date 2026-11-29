@@ -4,7 +4,7 @@
 html,body{background:white!important;color:#315F69!important}
 .top,.site-header,header.top{background:#FFF!important;border-bottom:4px solid #79D2F3!important}
 .brand strong,.brand span strong,.nav a,.nav-link,.menu a{color:#315F69!important}
-.nav a.active,.nav a[aria-current=page],.nav-link.active,.menu .active{background:#9BD84C!important;color:#254F52!important;border-radius:999px!important}
+.nav a.active,.nav a[aria-current=page],.nav-link.active,.menu .active{background:#D7BDF8!important;color:#314D63!important;border-radius:999px!important}
 .nav a:hover,.nav-link:hover{background:#F8FFED!important}
 .hero{background:linear-gradient(112deg,#FFF3F9 0%,#fff 48%,#F0FAFF 100%)!important}
 .hero h1,.hero-copy h1,h1,h2,h3,.section-title h2{color:#315F69!important}
