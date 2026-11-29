@@ -24,9 +24,27 @@ const css=`
 const style=document.createElement('style');style.textContent=css;document.head.appendChild(style);
 const txt=(n,c)=>{const e=document.createElement(n);if(c!=null)e.textContent=c;return e};
 const getLang=()=>{const pressed=document.querySelector('.lang-toggle[aria-pressed="true"],.lang-toggle.active');if(pressed)return pressed.dataset.lang==='en'?'en':'el';return document.documentElement.lang?.toLowerCase().startsWith('en')?'en':'el'};
-const loc=(p,k,l)=>p[l==='en'?k+'_en':k]||p[k]||p[k+'_en']||'';
+const isErasmusPresentation = p => {
+  const t = String([p.id,p.slug,p.title,p.title_el,p.title_en,p.project].filter(Boolean).join(' ')).toLowerCase();
+  // The original article was saved under several different titles in earlier versions.
+  return !t.includes('etwinning-presentation') && (
+    t.includes('parents-erasmus-presentation') ||
+    t.includes('ευρωπαϊκό ταξίδι') ||
+    (t.includes('erasmus') && (t.includes('παρουσιά') || t.includes('presentation') || t.includes('introducing') || t.includes('school community')))
+  );
+};
+const loc=(p,k,l)=>{
+  if(k==='title' && isErasmusPresentation(p))
+    return l==='en'?'Introducing Erasmus+ to Our School Community':'Παρουσιάζοντας το Erasmus+ στη σχολική μας κοινότητα';
+  return (l==='en' ? (p[k+'_en'] || p[k] || p[k+'_el']) : (p[k+'_el'] || p[k] || p[k+'_en'])) || '';
+};
 const cleanPath=v=>typeof v==='string'&&v.startsWith('/')&&!v.startsWith('//')?v:null;
-function content(p,lang){return (lang==='en'?(p.body_en||p.content_en||p.body||p.content):(p.body_el||p.body||p.content_el||p.content)) || (String(p.title||'').includes('ανοίγει ένα ευρωπαϊκό ταξίδι')?(lang==='en'?ERASMUS_FULL_EN:ERASMUS_FULL_EL):'') || loc(p,'description',lang)}
+function content(p,lang){
+  // The agreed full Erasmus article always takes precedence over old summaries.
+  // Otherwise the modal can show the short CMS description after a title change.
+  if(isErasmusPresentation(p)) return lang==='en' ? ERASMUS_FULL_EN : ERASMUS_FULL_EL;
+  return (lang==='en'?(p.body_en||p.content_en||p.body||p.content):(p.body_el||p.body||p.content_el||p.content)) || loc(p,'description',lang);
+}
 function rich(par,src){for(const piece of String(src||'').split(/\n\s*\n/)){if(!piece.trim())continue;const line=txt('p');piece.split(/(\*\*[^*]+\*\*)/).forEach(chunk=>{if(chunk.startsWith('**')&&chunk.endsWith('**')){const b=txt('strong',chunk.slice(2,-2));line.appendChild(b)}else line.appendChild(document.createTextNode(chunk))});par.appendChild(line)}}
 function period(raw,lang){const d=new Date(String(raw||'2026-11-29').slice(0,10)+'T12:00:00');return Number.isNaN(d.getTime())?'':new Intl.DateTimeFormat(lang==='en'?'en-GB':'el-GR',{month:'long',year:'numeric'}).format(d)}
 let posts=[];let modal=null;
