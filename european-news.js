@@ -1,4 +1,4 @@
-/* Ippeios — News cards; reliable inline expand reader — 2026-11-29 */
+/* Ippeios — Complete news rendering: Erasmus article, eTwinning, original cards — 2026-11-29 v7 */
 (()=>{'use strict';
 const API='https://api.github.com/repos/Dimippeiou/dimippeiou.github.io/contents/content/european-news';
   const ERASMUS_FULL_EL = "Στο πλαίσιο της έναρξης του ευρωπαϊκού προγράμματος **Erasmus+ KA122-SCH “Sustainable Tourism Starts at School”**, πραγματοποιήθηκε στο σχολείο μας ενημερωτική παρουσίαση προς τον Σύλλογο Διδασκόντων και τους γονείς και κηδεμόνες των μαθητών.\n\nΚατά τη διάρκεια της συνάντησης παρουσιάστηκαν οι βασικοί στόχοι του προγράμματος, οι δράσεις που θα υλοποιηθούν και ο τρόπος με τον οποίο το Erasmus+ θα ενταχθεί ουσιαστικά στην καθημερινή σχολική ζωή.\n\nΙδιαίτερη έμφαση δόθηκε στη **Whole-School Approach**, καθώς το πρόγραμμα δεν αφορά μόνο μια ομάδα μαθητών ή εκπαιδευτικών, αλλά ολόκληρη τη σχολική κοινότητα. Όλες οι τάξεις θα συμμετέχουν, με δραστηριότητες προσαρμοσμένες στην ηλικία των μαθητών, ώστε η βιωσιμότητα, η προστασία του περιβάλλοντος, η πολιτιστική κληρονομιά και η ενεργός πολιτειότητα να γίνουν μέρος της μαθησιακής εμπειρίας σε όλο το σχολείο.\n\nΟ σχεδιασμός του προγράμματος οργανώνεται γύρω από δύο βασικές μαθησιακές αποστολές, τις **Missions**. Στην πρώτη, **“We Become Responsible Visitors”**, οι μαθητές θα γνωρίσουν τι σημαίνει να είμαστε υπεύθυνοι επισκέπτες, να σεβόμαστε τον τόπο, τους ανθρώπους, το περιβάλλον και την πολιτιστική κληρονομιά. Στη δεύτερη, **“Building the Future Together”**, θα περάσουν από την ατομική υπευθυνότητα στη συλλογική δράση, αναζητώντας τρόπους με τους οποίους ένας τόπος μπορεί να γίνει πιο βιώσιμος, πιο προσβάσιμος και πιο φιλικός για όλους.\n\nΠαράλληλα με το Erasmus+, το σχολείο μας θα υλοποιήσει και **έργο eTwinning**, άμεσα συνδεδεμένο με το ίδιο παιδαγωγικό πλαίσιο. Μέσα από το eTwinning οι μαθητές θα έρθουν σε επαφή και θα συνεργαστούν με συνομηλίκους τους από ευρωπαϊκά σχολεία, θα ανταλλάξουν ιδέες και εμπειρίες και θα εργαστούν πάνω στις ίδιες θεματικές που αναπτύσσονται και στο Erasmus+.\n\nΜε αυτόν τον τρόπο, το eTwinning λειτουργεί ως ένα σταθερό ευρωπαϊκό περιβάλλον επικοινωνίας και συνεργασίας και συμπληρώνει τις δράσεις του Erasmus+, δίνοντας ακόμη περισσότερες ευκαιρίες στους μαθητές να γνωρίσουν άλλους πολιτισμούς, να αναπτύξουν ψηφιακές και κοινωνικές δεξιότητες και να αισθανθούν ενεργά μέλη μιας ευρύτερης ευρωπαϊκής κοινότητας.\n\nΣτόχος μας είναι το πρόγραμμα να μην αποτελέσει απλώς μια σειρά επιμέρους δράσεων, αλλά μια κοινή μαθησιακή πορεία για μαθητές, εκπαιδευτικούς και οικογένειες. Μέσα από το **Erasmus+, το eTwinning, τις Missions και τη Whole-School Approach**, επιδιώκουμε να καλλιεργήσουμε στα παιδιά την υπευθυνότητα, τη συνεργασία, τον σεβασμό στον τόπο και στο περιβάλλον και, κυρίως, την πεποίθηση ότι μπορούν και τα ίδια να συμβάλουν σε ένα πιο βιώσιμο μέλλον.";
@@ -26,13 +26,19 @@ const style=document.createElement('style');style.textContent=css+extraCss;docum
 const txt=(n,c)=>{const e=document.createElement(n);if(c!=null)e.textContent=c;return e};
 const getLang=()=>{const pressed=document.querySelector('.lang-toggle[aria-pressed="true"],.lang-toggle.active');if(pressed)return pressed.dataset.lang==='en'?'en':'el';return document.documentElement.lang?.toLowerCase().startsWith('en')?'en':'el'};
 const isErasmusPresentation = p => {
-  const t = String([p.id,p.slug,p.title,p.title_el,p.title_en,p.project].filter(Boolean).join(' ')).toLowerCase();
-  // The original article was saved under several different titles in earlier versions.
-  return !t.includes('etwinning-presentation') && (
-    t.includes('parents-erasmus-presentation') ||
-    t.includes('ευρωπαϊκό ταξίδι') ||
-    (t.includes('erasmus') && (t.includes('παρουσιά') || t.includes('presentation') || t.includes('introducing') || t.includes('school community')))
-  );
+  // Identify the Erasmus+ information meeting independently of its editable title.
+  // One existing post is dated 11 September 2026 and has project Erasmus+ KA122.
+  // Never identify the separate eTwinning pupil presentation as this article.
+  const project = String(p.project || '').toLocaleLowerCase('el');
+  const date = String(p.date || '').slice(0, 10);
+  const title = String([p.title,p.title_el,p.title_en,p.slug,p.id].filter(Boolean).join(' ')).toLocaleLowerCase('el');
+  if (project.includes('etwinning') && !project.includes('erasmus')) return false;
+  if (date === '2026-09-11' && project.includes('erasmus')) return true;
+  if (project.includes('erasmus') && (project.includes('ka122') || project.includes('ka122-sch'))) return true;
+  return title.includes('to-sxoleio-mas-anoigei') ||
+    title.includes('παρουσιάζοντας το erasmus') ||
+    title.includes('ευρωπαϊκό ταξίδι μέσα από το erasmus') ||
+    title.includes('introducing erasmus+ to our school community');
 };
 const loc=(p,k,l)=>{
   if(k==='title' && isErasmusPresentation(p))
