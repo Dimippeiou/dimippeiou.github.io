@@ -36,6 +36,12 @@
     .ip-full-article p:last-child {margin-bottom:0}
     .ip-news-list .ip-feature {align-items:stretch}
     .ip-news-list .ip-feature:has(.ip-full-article) {grid-template-columns:minmax(0,0.82fr) minmax(0,1.18fr)}
+    .ip-news-list .ip-feature {align-items:stretch}
+    .ip-feature .ip-full-article {grid-column:1/-1;border-top:1px solid #eee8f5;padding:30px clamp(24px,5vw,65px) 38px;background:white}
+    .ip-card .ip-full-article {padding:0 22px 24px}
+    .ip-full-article p {margin:0 0 16px!important;line-height:1.85!important;color:#405b67!important;font-size:1rem!important}
+    .ip-full-article p:last-child {margin-bottom:0!important}
+    .ip-news-summary {font-size:1rem;line-height:1.7}
     @media(max-width:800px){.ip-news-list {grid-template-columns:repeat(2,minmax(0,1fr))}.ip-news-list .ip-feature {grid-template-columns:1fr}.ip-feature-media {min-height:265px}.ip-feature-copy {padding:27px}}
     @media(max-width:540px){.ip-news-list {grid-template-columns:1fr}.ip-feature-media {min-height:240px}.ip-news-intro {margin-bottom:20px}}
     @media(prefers-reduced-motion:reduce){.ip-cta:hover{transform:none}}
@@ -73,7 +79,7 @@
     const src=imageUrl(post.image);
     if (src) {
       const img=document.createElement('img'); img.src=src;
-      img.alt=localize(post,'title_el','title_en',lang) || post.title || ''; img.loading=feature?'eager':'lazy';
+      img.alt=(lang === 'en' ? (post.title_en || post.title || post.title_el) : (post.title || post.title_el || post.title_en)) || ''; img.loading=feature?'eager':'lazy';
       img.onerror=()=>{img.remove();wrap.appendChild(tag('div','ip-feature-icon','🌿'));};
       wrap.appendChild(img);
     } else wrap.appendChild(tag('div','ip-feature-icon','🌿'));
@@ -104,20 +110,18 @@
     const body=tag('div',feature?'ip-feature-copy':'ip-card-copy');
     const meta=[dateLabel(post.date,lang),post.project].filter(Boolean).join('  ·  ');
     if (meta) body.appendChild(tag('span','ip-pill',meta));
-    body.appendChild(tag(feature?'h2':'h3','',localize(post,'title_el','title_en',lang) || post.title || ''));
+    body.appendChild(tag(feature?'h2':'h3','',(lang === 'en' ? (post.title_en || post.title || post.title_el) : (post.title || post.title_el || post.title_en)) || ''));
     const full=articleText(post,lang);
     const description=localize(post,'description','description_en',lang) || localize(post,'summary_el','summary_en',lang);
+    if (description) body.appendChild(tag('p','ip-news-summary',description));
+    root.appendChild(body);
     if (full) {
-      const article=tag('div','ip-full-article');
+      const article=tag('section','ip-full-article');
       paragraphs(article,full);
-      body.appendChild(article);
-    } else if (description) {
-      const article=tag('div','ip-full-article');
-      paragraphs(article,description);
-      body.appendChild(article);
+      root.appendChild(article);
     }
-    // Entire article stays on this page: external blog links are intentionally not displayed.
-    root.appendChild(body);return root;
+    // Do not link out to the school blog: complete articles display on this page.
+    return root;
   }
   let intro=null;
   function render(posts) {
