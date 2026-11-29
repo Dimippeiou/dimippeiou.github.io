@@ -1,6 +1,17 @@
-ΔΗΜΟΤΙΚΟ ΣΧΟΛΕΙΟ ΙΠΠΕΙΟΥ – ΕΓΚΕΚΡΙΜΕΝΗ ΕΝΟΤΗΤΑ ΣΥΝΕΡΓΑΣΙΑΣ
+ΔΗΜΟΤΙΚΟ ΣΧΟΛΕΙΟ ΙΠΠΕΙΟΥ – ΑΝΑΡΤΗΣΗ eTWINNING
 
-Ανέβασε ΜΟΝΟ το school.html στον κεντρικό φάκελο του GitHub.
-Το ippeios-school-collage.png υπάρχει ήδη στην ιστοσελίδα και δεν χρειάζεται να το ξανανεβάσεις.
-Δεν τροποποιούνται τα αρχεία style.css, spring-garden-2.css, el.json, en.json, i18n.js ή οι άλλες σελίδες.
-Δοκίμασε μετά: https://dimippeiou.github.io/school.html
+ΣΗΜΑΝΤΙΚΟ: ΔΕΝ ανεβάζουμε / αλλάζουμε το european-news.js. Το άρθρο Erasmus+ μένει όπως είναι.
+
+Το ZIP περιέχει 3 αρχεία στις σωστές διαδρομές:
+1) content/european-news/2026-11-29-etwinning-presentation-pupils.json
+2) media/european-news/etwinning-presentation-classroom.jpg
+3) media/european-news/etwinning-presentation-2026-27.pdf
+
+ΠΡΟΤΕΙΝΟΜΕΝΗ ΑΣΦΑΛΗΣ ΔΙΑΔΙΚΑΣΙΑ ΣΤΟ GITHUB:
+Α. Κάνε «Εξαγωγή όλων» στο ZIP.
+Β. GitHub -> repository -> content -> european-news -> Add file -> Upload files -> ανέβασε ΜΟΝΟ το JSON -> Commit changes.
+Γ. GitHub -> repository -> media -> european-news -> Add file -> Upload files -> ανέβασε τη φωτογραφία JPG και το PDF μαζί -> Commit changes.
+Δ. Αν ο φάκελος media/european-news δεν υπάρχει, μην ανεβάσεις τα αρχεία σε άλλο φάκελο: θα χρειαστεί να δημιουργήσουμε τη διαδρομή.
+Ε. Άνοιξε https://dimippeiou.github.io/news.html σε ανώνυμη περιήγηση και έλεγξε τη νέα κάρτα eTwinning. Πάτησε «Διαβάστε περισσότερα»: κάτω από το άρθρο πρέπει να φαίνεται η παρουσίαση.
+
+Πριν τη δημόσια δημοσίευση: έλεγξε συγκατάθεση για τη φωτογραφία μαθητών. Η διαφάνεια 7 του PDF αναφέρει Πορτογαλία, Ιταλία, Κροατία — επιβεβαίωσε ότι η πληροφορία είναι επίκαιρη.
