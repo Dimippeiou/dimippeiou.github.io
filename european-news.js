@@ -31,6 +31,11 @@
     .ip-card h3 {margin:0;color:#184d61;font-size:1.21rem;line-height:1.4}
     .ip-card p {margin:0;color:#526b76;line-height:1.65}
     .ip-card .ip-cta {margin-top:auto}
+    .ip-full-article {white-space:pre-line;line-height:1.75;color:#385866;margin-top:8px}
+    .ip-full-article p {margin:0 0 1em}
+    .ip-full-article p:last-child {margin-bottom:0}
+    .ip-news-list .ip-feature {align-items:stretch}
+    .ip-news-list .ip-feature:has(.ip-full-article) {grid-template-columns:minmax(0,0.82fr) minmax(0,1.18fr)}
     @media(max-width:800px){.ip-news-list {grid-template-columns:repeat(2,minmax(0,1fr))}.ip-news-list .ip-feature {grid-template-columns:1fr}.ip-feature-media {min-height:265px}.ip-feature-copy {padding:27px}}
     @media(max-width:540px){.ip-news-list {grid-template-columns:1fr}.ip-feature-media {min-height:240px}.ip-news-intro {margin-bottom:20px}}
     @media(prefers-reduced-motion:reduce){.ip-cta:hover{transform:none}}
@@ -68,19 +73,30 @@
     const src=imageUrl(post.image);
     if (src) {
       const img=document.createElement('img'); img.src=src;
-      img.alt=(localize(post,'title','title_en',lang) || localize(post,'title_el','title_en',lang)); img.loading=feature?'eager':'lazy';
+      img.alt=localize(post,'title_el','title_en',lang) || post.title || ''; img.loading=feature?'eager':'lazy';
       img.onerror=()=>{img.remove();wrap.appendChild(tag('div','ip-feature-icon','🌿'));};
       wrap.appendChild(img);
     } else wrap.appendChild(tag('div','ip-feature-icon','🌿'));
     return wrap;
   }
-  function readMore(post,lang) {
-    const href=linkUrl(post.link || post.article_url);
-    if (!href) return null;
-    const a=tag('a','ip-cta',lang==='en'?'Read the full story  →':'Διαβάστε την ιστορία  →');
-    a.href=href;
-    if (new URL(href).origin!==location.origin) {a.target='_blank';a.rel='noopener noreferrer';}
-    return a;
+  function articleText(post,lang) {
+    return localize(post,'body_el','body_en',lang)
+      || localize(post,'content_el','content_en',lang)
+      || localize(post,'article_el','article_en',lang)
+      || localize(post,'body','body_en',lang)
+      || localize(post,'content','content_en',lang)
+      || '';
+  }
+  function paragraphs(parent,content) {
+    String(content).split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).forEach(part=>{
+      const p=tag('p');
+      const pieces=part.split(/(\*\*[^*]+\*\*)/g);
+      pieces.forEach(piece=>{
+        if(piece.startsWith('**') && piece.endsWith('**'))p.appendChild(tag('strong','',piece.slice(2,-2)));
+        else p.appendChild(document.createTextNode(piece));
+      });
+      parent.appendChild(p);
+    });
   }
   function build(post,feature,lang) {
     const root=tag('article',feature?'ip-feature':'ip-card');
@@ -88,17 +104,24 @@
     const body=tag('div',feature?'ip-feature-copy':'ip-card-copy');
     const meta=[dateLabel(post.date,lang),post.project].filter(Boolean).join('  ·  ');
     if (meta) body.appendChild(tag('span','ip-pill',meta));
-    body.appendChild(tag(feature?'h2':'h3','',(localize(post,'title','title_en',lang) || localize(post,'title_el','title_en',lang))));
+    body.appendChild(tag(feature?'h2':'h3','',localize(post,'title_el','title_en',lang) || post.title || ''));
+    const full=articleText(post,lang);
     const description=localize(post,'description','description_en',lang) || localize(post,'summary_el','summary_en',lang);
-    if (description) body.appendChild(tag('p','',description));
-    const a=readMore(post,lang);if (a)body.appendChild(a);
+    if (full) {
+      const article=tag('div','ip-full-article');
+      paragraphs(article,full);
+      body.appendChild(article);
+    } else if (description) {
+      const article=tag('div','ip-full-article');
+      paragraphs(article,description);
+      body.appendChild(article);
+    }
+    // Entire article stays on this page: external blog links are intentionally not displayed.
     root.appendChild(body);return root;
   }
   let intro=null;
   function render(posts) {
     const lang=language();
-    document.title = (lang==='en'?'Our News':'Τα νέα μας') + ' | Δημοτικό Σχολείο Ιππείου';
-    document.querySelectorAll('a[href="news.html"]').forEach(a=>{a.textContent=lang==='en'?'Our News':'Τα νέα μας';});
     if (!intro) {
       intro=tag('div','ip-news-intro');
       grid.parentElement.insertBefore(intro,grid);
@@ -106,7 +129,7 @@
     intro.replaceChildren();
     intro.appendChild(tag('div','ip-news-eyebrow',lang==='en'?'ERASMUS+ & ETWINNING':'ERASMUS+ & ETWINNING'));
     intro.appendChild(tag('h1','',lang==='en'?'Our News':'Τα νέα μας'));
-    intro.appendChild(tag('p','',lang==='en'?'Moments, collaborations and achievements from our Erasmus+ and eTwinning projects.':'Στιγμές, συνεργασίες και δημιουργίες από τα ευρωπαϊκά μας προγράμματα Erasmus+ και eTwinning.'));
+    intro.appendChild(tag('p','',lang==='en'?'Activities, collaborations and experiences from our Erasmus+ and eTwinning projects.':'Δράσεις, συνεργασίες και εμπειρίες από τα ευρωπαϊκά μας προγράμματα Erasmus+ και eTwinning.'));
     intro.appendChild(tag('div','ip-news-underline'));
     grid.classList.add('ip-news-list');
     const frag=document.createDocumentFragment();
@@ -126,14 +149,9 @@
         return resp.json();
       }));
       const posts=results.filter(x=>x.status==='fulfilled').map(x=>x.value)
-        .filter(p=>p&&typeof p==='object'&&(typeof p.title==='string'||typeof p.title_el==='string')&&String(p.status||'published').toLowerCase()!=='draft')
+        .filter(p=>p&&typeof p==='object'&&(typeof p.title==='string'||typeof p.title_el==='string'))
         .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-      if(!posts.length) {
-        const lang=language();
-        document.title=(lang==='en'?'Our News':'Τα νέα μας')+' | Δημοτικό Σχολείο Ιππείου';
-        document.querySelectorAll('a[href="news.html"]').forEach(a=>{a.textContent=lang==='en'?'Our News':'Τα νέα μας';});
-        return;
-      }
+      if(!posts.length)return;
       const style=tag('style');style.textContent=css;document.head.appendChild(style);
       render(posts);
       document.querySelectorAll('.lang-toggle').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>render(posts),80)));
